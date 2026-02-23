@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+body {
+    margin: 0;
+    background: #f5f7fb;
+    overflow: hidden;   /* prevent full page scroll */
+}
+
+/* DASHBOARD LAYOUT */
+.dashboard {
+    display: flex;
+    height: 100vh;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    width: 220px;
+    background: #1e293b;
+    color: white;
+    padding: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    overflow-y: auto;   /* sidebar scroll if needed */
+}
+
+.sidebar h3 {
+    margin-bottom: 20px;
+}
+
+.sidebar a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 8px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+}
+
+.sidebar a:hover {
+    background: #334155;
+}
+
+.menu-title {
+    margin-top: 18px;
+    font-size: 12px;
+    color: #94a3b8;
+    text-transform: uppercase;
+}
+
+/* ================= MAIN CONTENT ================= */
+.main {
+    margin-left: 220px;   /* same as sidebar width */
+    flex: 1;
+    height: 100vh;
+    overflow-y: auto;     /* ONLY right side scroll */
+    padding: 25px;
+}
+
+/* TOPBAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.add-btn {
+    background: #2563eb;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+/* CAR CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.car-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.car-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+}
+
+.actions a {
+    flex: 1;
+    text-align: center;
+    color: white;
+    padding: 6px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+#logout{
+    position: absolute;
+    bottom: 0;
+    width: 100px;
+    margin: 20px 40px;
+}
+
+.view { background:#06b6d4; }
+.edit { background:#f59e0b; }
+.delete { background:#ef4444; }
+
+.price {
+    color:#2563eb;
+    font-weight:bold;
+}
+</style>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <h3>Admin</h3>
+
+        <a href="{% url 'list-cars' %}">Cars</a>
+        <a href="{% url 'admin_car_type' %}">Car Types</a>
+        <a href="{% url 'admin_location' %}">Locations</a>
+        <a href="{% url 'admin_insurance' %}">Insurances</a>
+        <a href="{% url 'admin_maintenance' %}">Maintainances</a>
+        <a href="{% url 'admin_bookings' %}">Bookings</a>
+        <a href="{% url 'admin_payments' %}">Payments</a>
+        <a href="{% url 'admin_users' %}">Users</a>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="btn btn-danger " id="logout">
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <div class="topbar">
+            <h2>Cars</h2>
+            <a href="{% url 'add-car' %}" class="add-btn">+ Add Car</a>
+        </div>
+
+        <div class="cards">
+            {% for car in cars %}
+            <div class="car-card">
+
+                {% if car.image %}
+                    <img src="{{ car.image.url }}" class="car-img">
+                {% endif %}
+
+                <h5>{{ car.brand }} {{ car.model }}</h5>
+
+                <p class="price">₹ {{ car.base_price_per_day }} / day</p>
+                <small>{{ car.location }}</small>
+
+                <div class="actions">
+                    <a href="{% url 'detail-car' car.id %}" class="view">View</a>
+                    <a href="{% url 'update-car' car.id %}" class="edit">Edit</a>
+                    <a href="{% url 'delete-car' car.id %}" class="delete">Delete</a>
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

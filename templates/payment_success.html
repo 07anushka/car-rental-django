@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .success-container {
+        height: 80vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #e6f9f0, #ffffff);
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .success-card {
+        background: white;
+        padding: 50px 60px;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .success-icon {
+        font-size: 70px;
+        color: #0a8754;
+        margin-bottom: 20px;
+        animation: pop 0.6s ease-in-out;
+    }
+
+    .success-card h1 {
+        color: #2c3e50;
+        margin-bottom: 15px;
+    }
+
+    .success-card p {
+        color: #555;
+        font-size: 16px;
+    }
+
+    .loader {
+        margin-top: 25px;
+        font-size: 14px;
+        color: #888;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0.5); }
+        100% { transform: scale(1); }
+    }
+
+    @media (max-width: 600px) {
+        .success-card {
+            padding: 30px;
+        }
+    }
+</style>
+
+<div class="success-container">
+    <div class="success-card">
+        <div class="success-icon">✅</div>
+        <h1>Payment Successful!</h1>
+        <p>Your booking has been confirmed successfully.</p>
+        <div class="loader">
+            Redirecting to booking confirmation...
+        </div>
+    </div>
+</div>
+
+<script>
+    setTimeout(function() {
+        window.location.href = "/bookings/booking-confirmation/{{ booking.slug }}/";
+    }, 3000);
+</script>
+
+{% endblock %}
+
+
+<!-- card number: 5267 3181 8797 5449
+expiry: any future date
+cw: 123
+otp:123456 -->  

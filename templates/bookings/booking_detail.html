@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Booking Details
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <!-- Booking Card -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">
+                        Booking #{{ booking.id }}
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Car:</strong>
+                            <p>{{ booking.car }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>User:</strong>
+                            <p>{{ booking.user.username }}</p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Start Date:</strong>
+                            <p>{{ booking.start_date }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>End Date:</strong>
+                            <p>{{ booking.end_date }}</p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Total Days:</strong>
+                            <p>{{ booking.total_days }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Price / Day:</strong>
+                            <p>₹ {{ booking.base_price_per_day }}</p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Total Amount:</strong>
+                            <p class="h5 text-success">
+                                ₹ {{ booking.total_amount }}
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Status:</strong><br>
+
+                            {% if booking.status == "pending" %}
+                            <span class="badge badge-warning">Pending</span>
+                            {% elif booking.status == "confirmed" %}
+                            <span class="badge badge-success">Confirmed</span>
+                            {% elif booking.status == "cancelled" %}
+                            <span class="badge badge-danger">Cancelled</span>
+                            {% elif booking.status == "completed" %}
+                            <span class="badge badge-primary">Completed</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Pickup Location:</strong>
+                            <p id="pickup-text">
+                                {{ booking.pickup_location|default:"Not selected" }}
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Drop-off Location:</strong>
+                            <p id="dropoff-text">
+                                {{ booking.dropoff_location|default:"Not selected" }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <small class="text-muted">
+                        Created at: {{ booking.created_at }}
+                    </small>
+
+                </div>
+            </div>
+
+            <!-- Location Selection Form -->
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+                    <form method="post" action="{% url 'booking' booking.slug %}">
+                        {% csrf_token %}
+
+                        <a href="/payments/create-order/{{ booking.id }}/"
+                        class="btn btn-success mt-3"
+                        id="pay-btn">
+                        Proceed to Payment
+                     </a>
+                     
+                    </form>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+
+<script>
+    var options = {
+        "key": "{{ razorpay_key }}",
+        "amount": "{{ amount }}00",
+        "currency": "INR",
+        "order_id": "{{ order_id }}",
+    
+        "handler": function (response) {
+            fetch("/payments/verify-payment/{{ booking.id }}/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(response)
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === "success") {
+                    window.location.href = "/payments/payment-success/{{ booking.id }}/";
+                } else {
+                    window.location.href = "/payments/payment-failure/";
+                }
+            });
+        }
+    };
+    
+    var rzp1 = new Razorpay(options);
+    
+    document.getElementById("pay-btn").onclick = function (e) {
+        rzp1.open();
+        e.preventDefault();
+    };
+
+
+
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const pickupSelect = document.getElementById("id_pickup_location");
+        const dropoffSelect = document.getElementById("id_dropoff_location");
+        
+        const pickupText = document.getElementById("pickup-text");
+        const dropoffText = document.getElementById("dropoff-text");
+        
+        if (!pickupSelect || !dropoffSelect) return;
+        
+        pickupSelect.addEventListener("change", function () {
+            const selectedText =
+            pickupSelect.options[pickupSelect.selectedIndex].text;
+            
+        pickupText.textContent = selectedText || "Not selected";
+    });
+    
+    dropoffSelect.addEventListener("change", function () {
+        const selectedText =
+        dropoffSelect.options[dropoffSelect.selectedIndex].text;
+        
+        dropoffText.textContent = selectedText || "Not selected";
+    });
+});
+</script>
+
+
+
+{% endblock %}

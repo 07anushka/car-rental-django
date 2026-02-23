@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+{% load socialaccount %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* ===== BACKGROUND ===== */
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+    padding: 20px;
+}
+
+/* ===== CARD ===== */
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    position: relative;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(20px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+/* TITLE */
+.auth-title {
+    text-align: center;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 20px;
+}
+
+/* ADMIN BADGE */
+.admin-badge {
+    display: none;
+    background: #ef4444;
+    color: white;
+    text-align: center;
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+/* TOGGLE */
+.toggle-buttons {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.toggle-buttons button {
+    flex: 1;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.active-tab {
+    background: #2563eb;
+    color: white;
+    box-shadow: 0 4px 10px rgba(37,99,235,0.4);
+}
+
+.inactive-tab {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+/* INPUTS */
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+    background: #f9fafb;
+}
+
+.form-control:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+    background: white;
+}
+
+/* LOGIN BUTTON */
+.btn-primary {
+    width: 100%;
+    background: linear-gradient(90deg,#2563eb,#1d4ed8);
+    border: none;
+    padding: 11px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(37,99,235,0.35);
+}
+
+/* EXTRA SECTION */
+.extra-section {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.extra-section a {
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: 500;
+}
+
+.extra-section hr {
+    margin: 12px 0;
+}
+
+/* GOOGLE BUTTON */
+.btn-outline-danger {
+    width: 100%;
+    border: 1px solid #ef4444;
+    color: #ef4444;
+    padding: 9px;
+    border-radius: 8px;
+    transition: 0.3s;
+    display: block;
+    text-align: center;
+    font-weight: 500;
+}
+
+.btn-outline-danger:hover {
+    background: #ef4444;
+    color: white;
+}
+
+.extra-hidden {
+    display: none;
+}
+</style>
+
+
+<div class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <h3 class="auth-title"> CarRent Login</h3>
+
+        <!-- ADMIN BADGE -->
+        <div id="adminBadge" class="admin-badge">
+            Admin Access Only
+        </div>
+
+        <!-- TOGGLE -->
+        <div class="toggle-buttons">
+            <button type="button" id="userTab" class="active-tab">User</button>
+            <button type="button" id="adminTab" class="inactive-tab">Admin</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <input type="text" name="username"
+                       class="form-control"
+                       placeholder="Username" required>
+            </div>
+
+            <div class="form-group">
+                <input type="password" name="password"
+                       class="form-control"
+                       placeholder="Password" required>
+            </div>
+
+            <input type="hidden" name="login_type"
+                   id="loginType" value="user">
+
+            <button type="submit" class="btn btn-primary">
+                Sign In
+            </button>
+        </form>
+
+        <!-- USER EXTRA -->
+        <div id="userExtras" class="extra-section">
+            <a href="{% url 'register' %}">Create Account</a>
+            <hr>
+            <a href="#" class="btn-outline-danger">
+                Sign in with Google
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+const userTab = document.getElementById("userTab");
+const adminTab = document.getElementById("adminTab");
+const userExtras = document.getElementById("userExtras");
+const adminBadge = document.getElementById("adminBadge");
+const loginTypeInput = document.getElementById("loginType");
+
+userTab.addEventListener("click", function () {
+    userTab.classList.add("active-tab");
+    userTab.classList.remove("inactive-tab");
+    adminTab.classList.add("inactive-tab");
+    adminTab.classList.remove("active-tab");
+    userExtras.classList.remove("extra-hidden");
+    adminBadge.style.display = "none";
+    loginTypeInput.value = "user";
+});
+
+adminTab.addEventListener("click", function () {
+    adminTab.classList.add("active-tab");
+    adminTab.classList.remove("inactive-tab");
+    userTab.classList.add("inactive-tab");
+    userTab.classList.remove("active-tab");
+    userExtras.classList.add("extra-hidden");
+    adminBadge.style.display = "block";
+    loginTypeInput.value = "admin";
+});
+</script>
+
+{% endblock %}

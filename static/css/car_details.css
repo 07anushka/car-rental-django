@@ -1,0 +1,80 @@
+/* ===== Car Detail Page ===== */
+
+body {
+    background-color: #f5f6f8;
+}
+
+.car-detail-page {
+    margin-bottom: 50px;
+}
+
+/* Main Image */
+.car-main-img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Thumbnails */
+.thumb-img {
+    width: 100px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.thumb-img:hover {
+    border-color: #007bff;
+}
+
+/* Title */
+.car-title {
+    font-weight: 600;
+}
+
+/* Rating */
+.rating {
+    color: #f4b400;
+    font-size: 14px;
+}
+
+.rating small {
+    color: #777;
+}
+
+/* Meta info */
+.car-meta span {
+    margin-right: 15px;
+    color: #6c757d;
+    font-size: 14px;
+}
+
+/* Description */
+.car-desc {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Price Box */
+.price-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.price {
+    font-weight: 700;
+}
+
+.price small {
+    color: #777;
+}
+
+.date-label {
+    font-weight: 600;
+    margin-top: 10px;
+    display: block;
+}

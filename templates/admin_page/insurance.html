@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.container{
+    max-width:1000px;
+    margin:30px auto;
+}
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+th, td{
+    border-bottom:1px solid #eee;
+    padding:10px;
+}
+</style>
+
+<div class="container">
+<div class="card">
+
+<h2>🛡 Insurance</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <input type="number" name="car" placeholder="Car ID" required> <br><br>
+    <input type="text" name="provider" placeholder="Provider"> <br><br>
+    <input type="text" name="policy_number" placeholder="Policy Number"> <br><br>
+    <input type="text" name="coverage_details" placeholder="Coverage Details"> <br><br>
+    <input type="date" name="start_date"> <br><br>
+    <input type="date" name="end_date"> <br><br>
+
+    <button type="submit">Add Insurance</button>
+</form>
+
+<table>
+    <tr>
+        <th>Car</th>
+        <th>Provider</th>
+        <th>Policy</th>
+        <th>Start</th>
+        <th>End</th>
+    </tr>
+
+    {% for obj in objects %}
+    <tr>
+        <td>{{ obj.car }}</td>
+        <td>{{ obj.provider }}</td>
+        <td>{{ obj.policy_number }}</td>
+        <td>{{ obj.start_date }}</td>
+        <td>{{ obj.end_date }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</div>
+</div>
+<a href="{% url 'list-cars' %}"><button class="btn-primary" style="content: center; margin: 20px auto; display: block;">Back</button></a>
+
+{% endblock %}

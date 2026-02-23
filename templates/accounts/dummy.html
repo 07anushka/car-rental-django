@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Dummy Page</h2>
+    <p>This is a dummy page for testing purposes.</p>
+    <h4>Login Successfull</h4>
+    <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" style="background-color: rgb(216, 29, 8); border-radius: 15px; color: azure; padding:5px 20px; border: none;">Logout</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.confirm-card {
+    max-width: 800px;
+    margin: 30px auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    background: #fff;
+}
+
+.detail-row {
+    padding: 12px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.label {
+    font-weight: 600;
+    color: #555;
+}
+
+.value {
+    float: right;
+    font-weight: 500;
+}
+
+
+.success-badge {
+    background: #198754;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.pending-badge {
+    background: #ffc107;
+    color: black;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.cancelled-badge {
+    background: #dc3545;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.footer {
+    text-align: center;
+    padding: 15px;
+}
+</style>
+
+<div class="confirm-card">
+
+    
+    {% if booking.status|lower == "confirmed" %}
+        <div id="statusAlert"
+             class="alert alert-success m-0">
+            <h4 class="mb-1">Booking Confirmed!</h4>
+            <p>Thank you for choosing our service.</p>
+        </div>
+
+    {% elif booking.status|lower == "pending" %}
+        <div id="statusAlert"
+             class="alert alert-warning m-0">
+            <h4 class="mb-1">Booking Pending</h4>
+            <p>Your payment is not completed yet.</p>
+        </div>
+
+    {% elif booking.status|lower == "cancelled" %}
+        <div id="statusAlert"
+             class="alert alert-danger m-0">
+            <h4 class="mb-1">Booking Cancelled</h4>
+            <p>This booking has been cancelled.</p>
+        </div>
+    {% endif %}
+
+ 
+    <div class="detail-row">
+        <span class="label">Booking ID</span>
+        <span class="value">#{{ booking.id }}</span>
+    </div>
+
+    <div class="detail-row">
+        <span class="label">Car Name</span>
+        <span class="value">{{ booking.car }}</span>
+    </div>
+
+    <div class="detail-row">
+        <span class="label">Start Date</span>
+        <span class="value">{{ booking.start_date }}</span>
+    </div>
+
+    <div class="detail-row">
+        <span class="label">End Date</span>
+        <span class="value">{{ booking.end_date }}</span>
+    </div>
+
+    <div class="detail-row">
+        <span class="label">Price Per Day</span>
+        <span class="value"> {{ booking.base_price_per_day }}</span>
+    </div>
+
+    <div class="detail-row">
+        <span class="label">Total Price</span>
+        <span class="value text-success fw-bold">
+             {{ booking.total_amount }}
+        </span>
+    </div>
+
+   
+    <div class="detail-row">
+        <span class="label">Payment Status</span>
+        <span class="value">
+
+            {% if booking.status|lower == "confirmed" %}
+                <span class="success-badge">Confirmed</span>
+
+            {% elif booking.status|lower == "pending" %}
+                <span class="pending-badge">Pending</span>
+
+            {% elif booking.status|lower == "cancelled" %}
+                <span class="cancelled-badge">Cancelled</span>
+            {% endif %}
+
+        </span>
+    </div>
+
+    <div class="footer">
+        <a href="/" class="btn btn-primary">
+            Back to Home
+        </a>
+    </div>
+
+</div>
+
+<script>
+setTimeout(function () {
+    var alert = document.getElementById("statusAlert");
+    if (alert) {
+        alert.style.transition = "opacity 0.5s ease";
+        alert.style.opacity = "0";
+        setTimeout(() => alert.remove(), 500);
+    }
+}, 3000);
+</script>
+
+{% endblock %}

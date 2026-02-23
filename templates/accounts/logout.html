@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Logout</h2>
+
+<form action="{% url 'login' %}" method="post">
+    {% csrf_token %}
+    <p>Are you sure you want to logout?</p>
+    <button type="submit" style="background-color: rgb(216, 29, 8); border-radius: 15px; color: azure; padding:5px 20px; border: none;">Yes, Logout</button>
+</form>
+<br>
+
+<a href="{% url 'dummy' %}"><button style="background-color: rgb(8, 216, 216); border-radius: 15px; color: azure; padding:5px 20px; border: none;">cancel</button></a>
+{% endblock %}

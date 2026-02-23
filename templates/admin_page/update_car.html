@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .form-card{
+        max-width:700px;
+        margin:40px auto;
+        padding:30px;
+        background:#fff;
+        border-radius:12px;
+        box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    }
+</style>
+
+<div class="form-card">
+    <h2>✏️ Update Car</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-success">
+            Update Car
+        </button>
+    </form>
+</div>
+
+{% endblock %}

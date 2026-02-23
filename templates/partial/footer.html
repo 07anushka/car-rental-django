@@ -1,0 +1,131 @@
+<!-- ================= FOOTER ================= -->
+<style>
+    .footer-custom {
+        background: linear-gradient(90deg,#103178,#152b5c);
+        color: #e5e7eb;
+        margin-top: 60px;
+        padding-top: 40px;
+    }
+    
+    .footer-title {
+        color: #ffffff;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+    
+    .footer-brand {
+        font-size: 22px;
+        font-weight: 700;
+        color: #fff;
+    }
+    
+    .footer-brand span {
+        color: #3b82f6;
+    }
+    
+    /* LINKS */
+    .footer-links a {
+        color: #cbd5e1;
+        text-decoration: none;
+        display: block;
+        margin-bottom: 6px;
+        transition: 0.3s;
+    }
+    
+    .footer-links a:hover {
+        color: #3b82f6;
+        padding-left: 4px;
+    }
+    
+    /* CONTACT */
+    .footer-contact p {
+        margin-bottom: 6px;
+        font-size: 14px;
+    }
+    
+    /* SOCIAL ICONS */
+    .social-icons a {
+        display: inline-block;
+        margin-right: 10px;
+        color: #cbd5e1;
+        font-size: 18px;
+        transition: 0.3s;
+    }
+    
+    .social-icons a:hover {
+        color: #3b82f6;
+        transform: translateY(-2px);
+    }
+    
+    /* COPYRIGHT */
+    .footer-bottom {
+        border-top: 1px solid rgba(255,255,255,0.1);
+        text-align: center;
+        padding: 12px 0;
+        font-size: 13px;
+        color: #9ca3af;
+        margin-top: 20px;
+    }
+    </style>
+    
+    
+    <footer class="footer-custom">
+        <div class="container">
+    
+            <div class="row">
+    
+                <!-- BRAND -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="footer-brand">🚗 <span>CarRent</span></h5>
+                    <p class="small">
+                        Drive in style, every mile.
+                        Book premium cars anytime, anywhere.
+                    </p>
+    
+                    <!-- SOCIAL -->
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fa fa-facebook"></i></a>
+                        <a href="#"><i class="fa fa-instagram"></i></a>
+                        <a href="#"><i class="fa fa-twitter"></i></a>
+                    </div>
+                </div>
+    
+                <!-- QUICK LINKS -->
+                <div class="col-md-2 mb-4">
+                    <h6 class="footer-title">Quick Links</h6>
+                    <div class="footer-links">
+                        <a href="/">Home</a>
+                        {% if user.is_authenticated %}
+                        <a href="{% url 'my-bookings' %}">My Bookings</a>
+                        {% endif %}
+                    </div>
+                </div>
+    
+                <!-- SUPPORT -->
+                <div class="col-md-3 mb-4">
+                    <h6 class="footer-title">Support</h6>
+                    <div class="footer-links">
+                        <a href="#">Help Center</a>
+                        <a href="#">Terms & Conditions</a>
+                        <a href="#">Privacy Policy</a>
+                    </div>
+                </div>
+    
+                <!-- CONTACT -->
+                <div class="col-md-3 mb-4 footer-contact">
+                    <h6 class="footer-title">Contact</h6>
+                    <p>📍 Bangalore, India</p>
+                    <p>📞 +91 98765 43210</p>
+                    <p>✉️ anushka@gmail.com</p>
+                </div>
+    
+            </div>
+    
+            <!-- COPYRIGHT -->
+            <div class="footer-bottom">
+                © 2026 CarRent. All rights reserved.
+            </div>
+    
+        </div>
+    </footer>
+    

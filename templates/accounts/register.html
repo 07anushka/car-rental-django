@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+{% load socialaccount %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* ===== BACKGROUND ===== */
+.register-wrapper {
+    min-height: calc(100vh - 120px); /* avoids extra space from header/footer */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+    padding: 25px 15px;
+}
+
+/* ===== CARD ===== */
+.register-card {
+    width: 100%;
+    max-width: 430px;
+    background: rgba(255,255,255,0.96);
+    border-radius: 14px;
+    padding: 24px 22px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+}
+
+/* TITLE */
+.register-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 16px;
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 5px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 4px;
+    display: block;
+}
+
+input, select {
+    width: 100%;
+    padding: 6px 10px;      /* ↓ smaller height */
+    font-size: 14px;        /* ↓ smaller text */
+    height: 36px;           /* fixed compact size */
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #f9fafb;
+    transition: 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
+    background: white;
+    outline: none;
+}
+
+
+/* ERRORS */
+.text-danger {
+    font-size: 12px;
+}
+
+/* REGISTER BUTTON */
+.btn-register {
+    width: 100%;
+    margin-top: 8px;
+    padding: 5px;
+    border-radius: 8px;
+    background: linear-gradient(90deg,#2563eb,#1d4ed8);
+    color: white;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-register:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px rgba(37,99,235,0.3);
+}
+
+/* DIVIDER */
+.divider {
+    text-align: center;
+    margin: 12px 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* GOOGLE BUTTON */
+.btn-google {
+    width: 100%;
+    border: 1px solid #ef4444;
+    color: #ef4444;
+    padding: 8px;
+    border-radius: 8px;
+    text-align: center;
+    display: block;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-google:hover {
+    background: #ef4444;
+    color: white;
+}
+
+/* LOGIN LINK */
+.login-link {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.login-link a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+</style>
+
+
+<div class="register-wrapper">
+
+    <div class="register-card">
+
+        <h3 class="register-title"> Create Account</h3>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <small class="text-danger">
+                            {{ field.errors|striptags }}
+                        </small>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn-register">
+                Register
+            </button>
+        </form>
+
+        <div class="divider">— OR —</div>
+
+        <a href="{% provider_login_url 'google' %}" class="btn-google">
+            <i class="fa fa-google mr-2"></i> Continue with Google
+        </a>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

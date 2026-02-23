@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.container{
+    max-width:1000px;
+    margin:30px auto;
+}
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+th, td{
+    border-bottom:1px solid #eee;
+    padding:10px;
+}
+</style>
+
+<div class="container">
+<div class="card">
+
+<h2>🔧 Maintenance</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <input type="number" name="car" placeholder="Car ID" required> <br> <br>
+    <input type="text" name="maintainance_type" placeholder="Maintenance Type"> <br> <br>
+    <input type="text" name="service_repair" placeholder="Service / Repair"> <br> <br>
+    <input type="date" name="start_date"> <br> <br>
+    <input type="date" name="end_date"> <br> <br>
+    <input type="text" name="description" placeholder="Description"> <br> <br>
+    <input type="number" step="0.01" name="cost" placeholder="Cost"> <br> <br>
+
+    <button type="submit">Add Maintenance</button>
+</form>
+
+<table>
+    <tr>
+        <th>Car</th>
+        <th>Type</th>
+        <th>Service</th>
+        <th>Cost</th>
+    </tr>
+
+    {% for obj in objects %}
+    <tr>
+        <td>{{ obj.car }}</td> 
+        <td>{{ obj.maintainance_type }}</td> 
+        <td>{{ obj.service_repair }}</td> 
+        <td>₹ {{ obj.cost }}</td> 
+    </tr>
+    {% endfor %}
+</table>
+
+</div>
+</div>
+
+<a href="{% url 'list-cars' %}"><button class="btn-primary" style="content: center; margin: 20px auto; display: block;">Back</button></a>
+
+{% endblock %}

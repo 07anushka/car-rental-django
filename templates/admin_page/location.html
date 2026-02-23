@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.container{
+    max-width:1000px;
+    margin:30px auto;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+
+th, td{
+    border-bottom:1px solid #eee;
+    padding:10px;
+    text-align:left;
+}
+</style>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>📍 Locations</h2>
+
+        <!-- ADD FORM -->
+        <form method="post">
+            {% csrf_token %}
+
+            <input type="text" name="name" placeholder="Location Name" required> <br><br>
+            <input type="text" name="city" placeholder="City"> <br><br>
+            <input type="text" name="state" placeholder="State"><br><br>
+            <input type="text" name="country" placeholder="Country"><br><br>
+            <input type="text" name="pincode" placeholder="Pincode"> <br><br>
+
+            <button type="submit">Add Location</button>
+        </form>
+
+        <!-- LIST -->
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>City</th>
+                <th>State</th>
+                <th>Country</th>
+                <th>Pincode</th>
+            </tr>
+
+            {% for obj in objects %}
+            <tr>
+                <td>{{ obj.name }}</td>
+                <td>{{ obj.city }}</td>
+                <td>{{ obj.state }}</td>
+                <td>{{ obj.country }}</td>
+                <td>{{obj.pincode}}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+
+</div>
+<a href="{% url 'list-cars' %}"><button class="btn-primary" style="content: center; margin: 20px auto; display: block;">Back</button></a>
+
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.container{
+    max-width:1000px;
+    margin:30px auto;
+}
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+th, td{
+    border-bottom:1px solid #eee;
+    padding:10px;
+}
+</style>
+
+<div class="container">
+
+<div class="card">
+
+<h2>👤 Users</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Staff</th>
+        <th>Date Joined</th>
+    </tr>
+
+    {% for obj in objects %}
+    <tr>
+        <td>#{{ obj.id }}</td>
+        <td>{{ obj.username }}</td>
+        <td>{{ obj.email }}</td>
+        <td>
+            {% if obj.is_staff %}
+                ✅ Admin
+            {% else %}
+                👤 User
+            {% endif %}
+        </td>
+        <td>{{ obj.date_joined }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</div>
+</div>
+<a href="{% url 'list-cars' %}"><button class="btn-primary" style="content: center; margin: 20px auto; display: block;">Back</button></a>
+
+{% endblock %}

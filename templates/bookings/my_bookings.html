@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block header %}
+{% include 'partial/header.html' %}
+{% endblock %}
+
+{% block content %}
+
+<style>
+body {
+    background: #f5f7fb;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.orders-container {
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.orders-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.new-booking-btn {
+    background: #2563eb;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* FILTERS */
+.filters {
+    margin-bottom: 25px;
+}
+
+.filters button {
+    border: 1px solid #d1d5db;
+    background: white;
+    padding: 6px 14px;
+    margin-right: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.filters button.active {
+    background: #2563eb;
+    color: white;
+}
+
+/* GRID */
+.booking-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.booking-card {
+    background: white;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.booking-card:hover {
+    transform: translateY(-5px);
+}
+
+.car-img {
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.booking-title {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.booking-id {
+    font-size: 13px;
+    color: gray;
+    margin-bottom: 10px;
+}
+
+.booking-info {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+/* STATUS BADGES */
+.status-badge {
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 15px;
+    text-transform: uppercase;
+}
+
+.confirmed { background: #dcfce7; color: #15803d; }
+.pending { background: #fef9c3; color: #a16207; }
+.cancelled { background: #fee2e2; color: #b91c1c; }
+
+/* FOOTER */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+}
+
+.left-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.right-section {
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn {
+    border: 1px solid #d1d5db;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    text-decoration: none;
+    color: #333;
+    background: white;
+}
+
+.action-btn:hover {
+    background: #f3f4f6;
+}
+
+.cancel-btn {
+    border: 1px solid #ef4444;
+    color: #ef4444;
+}
+
+.cancel-btn:hover {
+    background: #fee2e2;
+}
+
+.price {
+    font-weight: 600;
+}
+</style>
+
+
+<div class="orders-container">
+
+    <div class="orders-header">
+        <h2>My Orders</h2>
+        <a href="{% url 'car-list' %}" class="new-booking-btn">
+            + New Booking
+        </a>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+        <button data-filter="all" class="active">All</button>
+        <button data-filter="pending">Pending</button>
+        <button data-filter="confirmed">Confirmed</button>
+        <button data-filter="cancelled">Cancelled</button>
+    </div>
+
+    <div class="booking-grid">
+
+        {% for booking in bookings %}
+        <div class="booking-card"
+             data-status="{{ booking.status|lower }}">
+
+            <img src="{{ booking.car.image.url }}" class="car-img">
+
+            <div class="booking-title">
+                {{ booking.car.brand }} {{ booking.car.model }}
+            </div>
+
+            <div class="booking-id">
+                Booking ID: {{ booking.id }}
+            </div>
+
+            <div class="booking-info">
+                {{ booking.start_date }} → {{ booking.end_date }}
+            </div>
+
+            <div class="booking-info">
+                {{ booking.pickup_location }} → {{ booking.dropoff_location }}
+            </div>
+
+            <div class="card-footer">
+
+                <div class="left-section">
+                    <span class="status-badge {{ booking.status|lower }}">
+                        {{ booking.status }}
+                    </span>
+
+                    <div class="price">
+                        ₹ {{ booking.total_amount }}
+                    </div>
+                </div>
+
+                <div class="right-section">
+                    <a href="{% url 'booking-confirmation' booking.slug %}"
+                       class="action-btn">
+                        View
+                    </a>
+
+                    {% if booking.status|lower == "pending" or booking.status|lower == "confirmed" %}
+                    <a href="{% url 'cancel-booking' booking.id %}"
+                       class="action-btn cancel-btn">
+                        Cancel
+                    </a>
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </div>
+        {% empty %}
+            <p>No bookings found.</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<script>
+const filterButtons = document.querySelectorAll('.filters button');
+const bookingCards = document.querySelectorAll('.booking-card');
+
+filterButtons.forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        const filter = button.dataset.filter;
+
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        bookingCards.forEach(card => {
+
+            const status = card.dataset.status;
+
+            if (filter === "all") {
+                card.style.display = "block";
+            }
+            else if (status === filter) {
+                card.style.display = "block";
+            }
+            else {
+                card.style.display = "none";
+            }
+
+        });
+
+    });
+
+});
+</script>
+
+{% endblock %}
+
+{% block footer %}
+{% include 'partial/footer.html' %}
+{% endblock %}

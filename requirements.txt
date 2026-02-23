@@ -1,0 +1,7 @@
+django
+django-crispy-forms
+mysqlclient
+pillow
+django-allauth
+django-allauth[socialaccount]
+crispy-bootstrap4

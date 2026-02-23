@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="max-width:500px;margin:40px auto;">
+    <h3>Delete Car</h3>
+
+    <p>Are you sure you want to delete:</p>
+
+    <strong>{{ object }}</strong>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">
+            Yes Delete
+        </button>
+
+        <a href="{% url 'list-cars' %}" class="btn btn-secondary">
+            Cancel
+        </a>
+    </form>
+</div>
+
+{% endblock %}

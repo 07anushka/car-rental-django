@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="max-width:800px; margin:40px auto;">
+
+    <h2>{{ car.brand }} {{ car.model }}</h2>
+
+    {% if car.image %}
+        <img src="{{ car.image.url }}" width="100%">
+    {% endif %}
+
+    <p><strong>Registration:</strong> {{ car.registration_number }}</p>
+    <p><strong>Year:</strong> {{ car.year }}</p>
+    <p><strong>Fuel:</strong> {{ car.fuel_type }}</p>
+    <p><strong>Seats:</strong> {{ car.seats }}</p>
+    <p><strong>Price / Day:</strong> ₹ {{ car.base_price_per_day }}</p>
+    <p><strong>Location:</strong> {{ car.location }}</p>
+
+    <a href="{% url 'update-car' car.id %}" class="btn btn-warning">Edit</a>
+
+</div>
+
+{% endblock %}
